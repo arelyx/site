@@ -46,18 +46,17 @@
   .still .lede { max-width: 26em; margin: 0; color: var(--ink); }
   .still .lede + .lede { margin-top: .75rem; color: var(--muted); }
   .reach { margin: 0; }
-  .reach ul { list-style: none; padding: 0; margin: 0; display: flex; gap: .6rem; flex-wrap: wrap; }
+  .reach ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .7rem 1.6rem; }
+  .reach li:first-child { flex-basis: 100%; }
   .reach a {
     display: inline-flex; align-items: center; gap: .45rem;
-    padding: .55rem .95rem;
-    border: 1px solid var(--ink); border-radius: 6px;
-    background: var(--paper);
-    font-weight: 500; text-decoration: none;
+    font-weight: 500; color: var(--spruce);
+    text-decoration: underline; text-decoration-color: currentColor;
   }
-  .reach a svg { width: 1rem; height: 1rem; flex: none; }
-  .reach a:hover { color: var(--paper); background: var(--spruce); border-color: var(--spruce); }
-  .reach .mail { background: var(--ink); color: var(--paper); overflow-wrap: anywhere; }
-  .reach li:first-child { flex-basis: 100%; }
+  .reach a:hover { color: var(--ink); }
+  .reach a svg { width: 1.05rem; height: 1.05rem; flex: none; }
+  .reach .mail { font-size: clamp(1.2rem, 1.7vw, 1.45rem); overflow-wrap: anywhere; }
+  .reach .mail svg { width: 1.25rem; height: 1.25rem; }
 
   main {
     margin-left: 50%;
@@ -105,8 +104,6 @@
       padding: 3rem 1.25rem 2.5rem; gap: 2.5rem;
     }
     main { margin-left: 0; padding: 3rem 1.25rem 4rem; }
-    .reach ul { gap: .4rem; }
-    .reach a { padding: .5rem .6rem; font-size: .95rem; gap: .35rem; }
     .work div { grid-template-columns: 1fr; }
     .work dt { grid-row: auto; }
     .work .what { grid-column: 1; }
