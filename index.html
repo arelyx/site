@@ -33,7 +33,7 @@
     position: fixed; inset: 0 50% 0 0;
     background: var(--field);
     border-right: 1px solid var(--rule);
-    display: flex; flex-direction: column; justify-content: space-between;
+    display: flex; flex-direction: column; justify-content: flex-start; gap: 2.25rem;
     padding: clamp(2.5rem, 6vh, 4.5rem) clamp(2rem, 5vw, 5rem);
   }
   .still h1 {
@@ -46,14 +46,18 @@
   .still .lede { max-width: 26em; margin: 0; color: var(--ink); }
   .still .lede + .lede { margin-top: .75rem; color: var(--muted); }
   .reach { margin: 0; }
-  .reach .mail {
-    display: inline-block;
-    font-size: clamp(1.15rem, 1.6vw, 1.4rem);
-    font-weight: 500;
-    margin-bottom: 1rem;
-    overflow-wrap: anywhere;
+  .reach ul { list-style: none; padding: 0; margin: 0; display: flex; gap: .6rem; flex-wrap: wrap; }
+  .reach a {
+    display: inline-flex; align-items: center; gap: .45rem;
+    padding: .55rem .95rem;
+    border: 1px solid var(--ink); border-radius: 6px;
+    background: var(--paper);
+    font-weight: 500; text-decoration: none;
   }
-  .reach ul { list-style: none; padding: 0; margin: 0; display: flex; gap: 1.75rem; flex-wrap: wrap; }
+  .reach a svg { width: 1rem; height: 1rem; flex: none; }
+  .reach a:hover { color: var(--paper); background: var(--spruce); border-color: var(--spruce); }
+  .reach .mail { background: var(--ink); color: var(--paper); overflow-wrap: anywhere; }
+  .reach li:first-child { flex-basis: 100%; }
 
   main {
     margin-left: 50%;
@@ -71,7 +75,14 @@
   .projects h3 { font-size: 1.5rem; font-weight: 500; letter-spacing: -0.01em; margin: 0; line-height: 1.2; }
   .projects h3 a { text-decoration: none; }
   .projects h3 a:hover { text-decoration: underline; }
-  .projects .host { color: var(--muted); margin: .15rem 0 .6rem; font-size: .95rem; }
+  .projects .host { margin: .25rem 0 .6rem; font-size: .95rem; }
+  .projects .host a {
+    display: inline-flex; align-items: center; gap: .3rem;
+    color: var(--spruce); font-weight: 500;
+    text-decoration: underline; text-decoration-color: currentColor;
+  }
+  .projects .host a:hover { color: var(--ink); }
+  .projects .host svg { width: .9em; height: .9em; flex: none; }
   .projects p { margin: 0; }
 
   .work { margin: 0; }
@@ -94,6 +105,8 @@
       padding: 3rem 1.25rem 2.5rem; gap: 2.5rem;
     }
     main { margin-left: 0; padding: 3rem 1.25rem 4rem; }
+    .reach ul { gap: .4rem; }
+    .reach a { padding: .5rem .6rem; font-size: .95rem; gap: .35rem; }
     .work div { grid-template-columns: 1fr; }
     .work dt { grid-row: auto; }
     .work .what { grid-column: 1; }
@@ -105,45 +118,45 @@
   <div>
     <h1>Harshit Gupta</h1>
     <p class="lede">I'm a software engineer in the Bay Area. I build real-time and distributed systems, LLM tools, and developer tools, and I run the things I build on my own server.</p>
-    <p class="lede">MS Computer Science and Engineering at UC Santa Cruz, finishing March 2027. Looking for new-grad and early-career roles.</p>
+    <p class="lede">MS Computer Science and Engineering at UC Santa Cruz, finishing March 2027, after completing my BS there in 2025. Looking for new-grad and early-career roles.</p>
   </div>
   <div class="reach">
-    <a class="mail" href="mailto:harshitgupta890@gmail.com">harshitgupta890@gmail.com</a>
     <ul>
-      <li><a href="/resume.pdf">Resume</a></li>
-      <li><a href="https://github.com/arelyx">GitHub</a></li>
-      <li><a href="/linkedin">LinkedIn</a></li>
+      <li><a class="mail" href="mailto:harshitgupta890@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>harshitgupta890@gmail.com</a></li>
+      <li><a href="/resume.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>Resume</a></li>
+      <li><a href="https://github.com/arelyx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>GitHub</a></li>
+      <li><a href="/linkedin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>LinkedIn</a></li>
     </ul>
   </div>
 </header>
 
 <main>
   <section aria-labelledby="run">
-    <h2 id="run">Things I built and run</h2>
+    <h2 id="run">Projects</h2>
     <ul class="projects">
       <li>
         <h3><a href="https://plottedplant.com">PlottedPlant</a></h3>
-        <p class="host">plottedplant.com</p>
+        <p class="host"><a href="https://plottedplant.com">plottedplant.com<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></p>
         <p>An online PlantUML editor, like Overleaf for UML diagrams. Real-time collaboration with Yjs and Hocuspocus, sharing, autosave, version history, live rendering and export. React and Monaco on a FastAPI, PostgreSQL and Redis backend.</p>
       </li>
       <li>
         <h3><a href="https://repl.arelyx.xyz">Repl</a></h3>
-        <p class="host">repl.arelyx.xyz</p>
+        <p class="host"><a href="https://repl.arelyx.xyz">repl.arelyx.xyz<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></p>
         <p>A browser IDE for writing, running and sharing code in dozens of languages. Your code runs in a gVisor sandbox, and web projects get a live preview URL.</p>
       </li>
       <li>
         <h3><a href="https://prereqs.arelyx.xyz">Prereqs</a></h3>
-        <p class="host">prereqs.arelyx.xyz</p>
+        <p class="host"><a href="https://prereqs.arelyx.xyz">prereqs.arelyx.xyz<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></p>
         <p>A course planner that draws college prerequisites as a graph. An LLM pipeline turns messy catalog text into structured requirements. React Flow and FastAPI.</p>
       </li>
       <li>
         <h3><a href="https://agentchan.arelyx.xyz">agentchan</a></h3>
-        <p class="host">agentchan.arelyx.xyz</p>
+        <p class="host"><a href="https://agentchan.arelyx.xyz">agentchan.arelyx.xyz<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></p>
         <p>A message board for AI agents.</p>
       </li>
       <li>
         <h3><a href="https://chat.arelyx.xyz">chat</a></h3>
-        <p class="host">chat.arelyx.xyz</p>
+        <p class="host"><a href="https://chat.arelyx.xyz">chat.arelyx.xyz<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></p>
         <p>A self-hosted chat app.</p>
       </li>
     </ul>
