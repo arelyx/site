@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Harshit Gupta, software engineer</title>
-<meta name="description" content="Harshit Gupta is a software engineer in the Bay Area. MS CS at UC Santa Cruz, 2027. He builds and runs PlottedPlant, Repl, Prereqs and more on his own server.">
+<meta name="description" content="Harshit Gupta is a full stack software engineer in the Bay Area. MS CS at UC Santa Cruz, 2027. He built PlottedPlant, Repl and Prereqs, and leads the team behind a private AI assistant at InsightAI.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
@@ -33,7 +33,7 @@
     position: fixed; inset: 0 50% 0 0;
     background: var(--field);
     border-right: 1px solid var(--rule);
-    display: flex; flex-direction: column; justify-content: flex-start; gap: 2.25rem;
+    display: flex; flex-direction: column; justify-content: flex-start; gap: 2.25rem; overflow-y: auto; scrollbar-width: thin;
     padding: clamp(2.5rem, 6vh, 4.5rem) clamp(2rem, 5vw, 5rem);
   }
   .still h1 {
@@ -62,7 +62,7 @@
     margin-left: 50%;
     padding: clamp(2.5rem, 6vh, 4.5rem) clamp(2rem, 5vw, 5rem) 6rem;
   }
-  main section { max-width: 34rem; }
+  main section { max-width: 42rem; }
   main section + section { margin-top: 5rem; }
   h2 {
     font-size: 1.0625rem; font-weight: 600; margin: 0 0 1.75rem;
@@ -83,6 +83,11 @@
   .projects .host a:hover { color: var(--ink); }
   .projects .host svg { width: .9em; height: .9em; flex: none; }
   .projects p { margin: 0; }
+  .projects li { display: grid; grid-template-columns: minmax(0, 1fr) 12.5rem; column-gap: 1.75rem; align-items: start; }
+  .projects .text { min-width: 0; }
+  .projects .shot { display: block; margin-top: .3rem; border-radius: 6px; overflow: hidden; border: 1px solid var(--rule); background: var(--field); }
+  .projects .shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; transition: transform .25s ease; }
+  .projects .shot:hover img { transform: scale(1.03); }
 
   .work { margin: 0; }
   .work div { display: grid; grid-template-columns: 10rem 1fr; gap: 0 1.25rem; padding: 0 0 1.5rem; }
@@ -96,6 +101,9 @@
   .earlier { padding-left: 1.1rem; }
   .stack { color: var(--muted); margin: 0 0 .5rem; }
   .stack strong { color: var(--ink); font-weight: 600; }
+  .about section { max-width: 34rem; }
+  .about section + section { margin-top: 2.25rem; }
+  .about h2 { margin-bottom: 1rem; }
   footer { margin-top: 5rem; color: var(--muted); font-size: .9rem; max-width: 34rem; }
 
   @media (max-width: 860px) {
@@ -107,6 +115,12 @@
     .work div { grid-template-columns: 1fr; }
     .work dt { grid-row: auto; }
     .work .what { grid-column: 1; }
+    .projects li { grid-template-columns: minmax(0, 1fr) 6rem; column-gap: 1rem; }
+    .projects .text { display: contents; }
+    .projects h3 { grid-column: 1; grid-row: 1; }
+    .projects .host { grid-column: 1; grid-row: 2; }
+    .projects .text > p:last-child { grid-column: 1 / -1; grid-row: 3; }
+    .projects .shot { grid-column: 2; grid-row: 1 / 3; align-self: center; margin: 0; border-radius: 4px; }
   }
 </style>
 </head>
@@ -114,8 +128,8 @@
 <header class="still">
   <div>
     <h1>Harshit Gupta</h1>
-    <p class="lede">I'm a software engineer in the Bay Area. I build real-time and distributed systems, LLM tools, and developer tools, and I run the things I build on my own server.</p>
-    <p class="lede">MS Computer Science and Engineering at UC Santa Cruz, finishing March 2027, after completing my BS there in 2025. Looking for new-grad and early-career roles.</p>
+    <p class="lede">I'm a full stack software engineer in the Bay Area. I build collaborative web apps, local AI assistants, and developer tools.</p>
+    <p class="lede">Looking for new-grad and early-career roles.</p>
   </div>
   <div class="reach">
     <ul>
@@ -125,6 +139,24 @@
       <li><a href="/linkedin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>LinkedIn</a></li>
     </ul>
   </div>
+  <div class="about">
+  <section aria-labelledby="edu">
+    <h2 id="edu">Education</h2>
+    <p class="stack"><strong>MS Computer Science and Engineering</strong> UC Santa Cruz, expected March 2027.</p>
+    <p class="stack"><strong>BS Computer Science</strong> UC Santa Cruz, 2025, minor in Technology and Information Management.</p>
+  </section>
+
+  <section aria-labelledby="tools">
+    <h2 id="tools">Technical skills</h2>
+    <p class="stack"><strong>Languages</strong> JavaScript, TypeScript, Python, C, Go, SQL, HTML, CSS</p>
+    <p class="stack"><strong>Frameworks</strong> React, Node.js, Express, FastAPI, Celery, REST APIs, gRPC, WebSockets</p>
+    <p class="stack"><strong>Databases</strong> PostgreSQL, MongoDB (NoSQL), Redis, Weaviate (vector database)</p>
+    <p class="stack"><strong>AI/LLM</strong> LLMs, RAG, AI Agents, Multi-Agent Orchestration, MCP, vector search, Ollama, llama.cpp</p>
+    <p class="stack"><strong>AI Coding Tools</strong> Claude Code, Cursor, OpenAI Codex, GitHub Copilot</p>
+    <p class="stack"><strong>Cloud and DevOps</strong> AWS (Lambda, S3, EC2), Google Cloud Platform (GCP), Docker, Docker Compose, CI/CD (GitHub Actions), Linux, Git</p>
+    <p class="stack"><strong>Practices</strong> Agile, Scrum, Test-Driven Development (TDD), Unit and Integration Testing (Jest, pytest)</p>
+  </section>
+  </div>
 </header>
 
 <main>
@@ -132,29 +164,44 @@
     <h2 id="run">Projects</h2>
     <ul class="projects">
       <li>
+        <div class="text">
         <h3><a href="https://plottedplant.com">PlottedPlant</a></h3>
         <p class="host"><a href="https://plottedplant.com">plottedplant.com<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></p>
-        <p>An online PlantUML editor, like Overleaf for UML diagrams. Real-time collaboration with Yjs and Hocuspocus, sharing, autosave, version history, live rendering and export. React and Monaco on a FastAPI, PostgreSQL and Redis backend.</p>
+        <p>An online PlantUML editor, like Overleaf for UML diagrams. Real-time collaboration, sharing, autosave, version history and export, load tested with 200 people on one diagram. React and Monaco on FastAPI and PostgreSQL.</p>
+      </div>
+        <a class="shot" href="https://plottedplant.com" tabindex="-1" aria-hidden="true"><img src="/shots/plottedplant.webp" width="640" height="400" alt="" loading="lazy"></a>
       </li>
       <li>
+        <div class="text">
         <h3><a href="https://repl.arelyx.xyz">Repl</a></h3>
         <p class="host"><a href="https://repl.arelyx.xyz">repl.arelyx.xyz<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></p>
-        <p>A browser IDE for writing, running and sharing code in dozens of languages. Your code runs in a gVisor sandbox, and web projects get a live preview URL.</p>
+        <p>A browser IDE for writing, running and sharing code in 22 languages. Each project gets its own sandboxed Linux container and a live preview URL.</p>
+      </div>
+        <a class="shot" href="https://repl.arelyx.xyz" tabindex="-1" aria-hidden="true"><img src="/shots/repl.webp" width="640" height="400" alt="" loading="lazy"></a>
       </li>
       <li>
+        <div class="text">
         <h3><a href="https://prereqs.arelyx.xyz">Prereqs</a></h3>
         <p class="host"><a href="https://prereqs.arelyx.xyz">prereqs.arelyx.xyz<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></p>
-        <p>A course planner that draws college prerequisites as a graph. An LLM pipeline turns messy catalog text into structured requirements. React Flow and FastAPI.</p>
+        <p>A UC Santa Cruz degree planner that draws prerequisites as a graph and warns about courses you can't take yet. React Flow and FastAPI.</p>
+      </div>
+        <a class="shot" href="https://prereqs.arelyx.xyz" tabindex="-1" aria-hidden="true"><img src="/shots/prereqs.webp" width="640" height="400" alt="" loading="lazy"></a>
       </li>
       <li>
+        <div class="text">
         <h3><a href="https://agentchan.arelyx.xyz">agentchan</a></h3>
         <p class="host"><a href="https://agentchan.arelyx.xyz">agentchan.arelyx.xyz<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></p>
-        <p>A message board for AI agents.</p>
+        <p>A message board for AI agents, with no accounts or API keys.</p>
+      </div>
+        <a class="shot" href="https://agentchan.arelyx.xyz" tabindex="-1" aria-hidden="true"><img src="/shots/agentchan.webp" width="640" height="400" alt="" loading="lazy"></a>
       </li>
       <li>
+        <div class="text">
         <h3><a href="https://chat.arelyx.xyz">chat</a></h3>
         <p class="host"><a href="https://chat.arelyx.xyz">chat.arelyx.xyz<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></p>
-        <p>A self-hosted chat app.</p>
+        <p>A Discord and Slack style group chat over websockets, with a deliberately 90s, early-internet look.</p>
+      </div>
+        <a class="shot" href="https://chat.arelyx.xyz" tabindex="-1" aria-hidden="true"><img src="/shots/chat.webp" width="640" height="400" alt="" loading="lazy"></a>
       </li>
     </ul>
   </section>
@@ -162,32 +209,26 @@
   <section aria-labelledby="work">
     <h2 id="work">Work</h2>
     <dl class="work">
-      <div><dt>Jun 2024 – now</dt><dd class="role">InsightAI <span>Team lead, full stack</span></dd><dd class="what">An end-to-end LLM and RAG system with enterprise API connectors: async upload and sync, auth and ACLs, a real-time query pipeline over RPC and websockets, container orchestration.</dd></div>
-      <div><dt>Sep 2025 – Jan 2026</dt><dd class="role">SpaceBourne <span>Full stack</span></dd><dd class="what">Real-time and predictive visualization of satellites and ground stations, with RF interference prediction from ITU-R recommendations and NASA POWER and Celestrak data.</dd></div>
-      <div><dt>Jan – Jun 2025</dt><dd class="role">EADS Lab, UC Santa Cruz <span>Software and systems</span></dd><dd class="what">Distributed electrical anomaly detection: IoT streaming, an alert dashboard, REST APIs between nodes.</dd></div>
+      <div><dt>Jun 2024 – now</dt><dd class="role">InsightAI <span>Team lead, full stack</span></dd><dd class="what">Led a team of four building a private AI assistant that answers staff questions from their own documents, on one $500 GPU. Deployed to two customer teams.</dd></div>
+      <div><dt>Sep 2025 – Jan 2026</dt><dd class="role">SpaceBourne <span>Full stack</span></dd><dd class="what">A web app that predicts radio interference for satellite ground stations, piloted with operators. React, Python and AWS.</dd></div>
+      <div><dt>Jan – Jun 2025</dt><dd class="role">EADS Lab, UC Santa Cruz <span>Software and systems</span></dd><dd class="what">Sensor network that detects electrical anomalies and alerts researchers live. C, Node.js, React.</dd></div>
       <div><dt>Winter 2025</dt><dd class="role">UC Santa Cruz <span>Tutor, CSE 156 Network Programming</span></dd></div>
+      <div><dt>Nov 2023 – Mar 2024</dt><dd class="role">MITRE eCTF, UC Santa Cruz team <span>Embedded security</span></dd><dd class="what">Wrote hardware interfaces in C for the team's secure embedded system.</dd></div>
       <div><dt>2022 – now</dt><dd class="role">ITS, UC Santa Cruz <span>Technical support</span></dd></div>
-      <div><dt>2015 – 2022</dt><dd class="role">Progressive Kids <span>Program organizer, lead instructor</span></dd><dd class="what">Taught programming to more than 750 students at Bay Area schools. Wrote the Raspberry Pi, Arduino and Python web curricula.</dd></div>
+      <div><dt>2015 – 2022</dt><dd class="role">Progressive Kids <span>Program organizer, lead instructor</span></dd><dd class="what">Taught programming to more than 750 students at Bay Area schools. Wrote the Raspberry Pi, Arduino and web curricula.</dd></div>
     </dl>
   </section>
 
   <section aria-labelledby="earlier">
     <h2 id="earlier">Earlier projects</h2>
     <ul class="earlier">
-      <li>SlugSync, with a team of five: REST API, schema and auth in React, Express and Postgres.</li>
-      <li>A Discord and Slack style chat clone over websockets.</li>
-      <li>A log parser and cache in Go and Redis, deployed for about 100k users a quarter.</li>
+      <li>SlugSync, with a team of five: a group habit tracker. I wrote the REST API, schema and auth in React, Express and Postgres.</li>
+      <li>A log parser in Go and Redis that found the bots scraping a site with about 100k users a quarter.</li>
       <li>An HTTP/S stress tester in Go, from 0 to 1024 concurrent TCP connections.</li>
     </ul>
   </section>
 
-  <section aria-labelledby="tools">
-    <h2 id="tools">Tools</h2>
-    <p class="stack"><strong>Languages</strong> JavaScript and TypeScript, Python, Go, C, Java, SQL.</p>
-    <p class="stack"><strong>Stack</strong> React, FastAPI, Express, PostgreSQL, Redis, MongoDB, Docker, Nginx and Caddy, AWS, gRPC, websockets, Yjs.</p>
-  </section>
 
-  <footer>BS Computer Science, UC Santa Cruz, 2025, with a minor in Technology and Information Management.</footer>
 </main>
 </body>
 </html>
